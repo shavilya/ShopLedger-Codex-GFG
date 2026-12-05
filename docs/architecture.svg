@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">ShopLedger architecture and order flow</title>
+<desc id="desc">Architecture map of the browser, Express server, routers, library modules and JSON database, with a numbered order placement flow.</desc>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#475569"/></marker>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#172033;font-size:14px}
+    .title{font-size:23px;font-weight:700}.subtitle{font-size:14px;fill:#475569}
+    .head{font-size:16px;font-weight:700}.small{font-size:12px}.box{fill:#fff;stroke:#64748b;stroke-width:1.5;rx:9}
+    .ui{fill:#eaf3ff;stroke:#3672b8}.server{fill:#eff6ff;stroke:#3972a5}.router{fill:#f8fafc;stroke:#64748b}
+    .lib{fill:#f0fdf4;stroke:#4c956c}.data{fill:#fff7ed;stroke:#c27831}
+    .ticket{fill:#fce7f3;stroke:#c02668;stroke-width:2.5}.flow{fill:none;stroke:#475569;stroke-width:2;marker-end:url(#arrow)}
+    .flowTicket{fill:none;stroke:#c02668;stroke-width:2.5;marker-end:url(#arrow)}
+    .flowLabel{font-size:12px;font-weight:700;fill:#334155}.number{fill:#1d4ed8}.ntext{fill:#fff;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:middle}
+  </style>
+</defs>
+<rect width="1200" height="800" fill="#f8fafc"/>
+<text x="28" y="38" class="title">ShopLedger · application architecture</text>
+<text x="28" y="61" class="subtitle">Order flow is numbered; arrows show the main runtime and persistence relationships.</text>
+
+<!-- browser -->
+<rect x="28" y="100" width="205" height="120" class="box ui"/>
+<text x="45" y="126" class="head">Browser UI · public/</text>
+<text x="45" y="151">index.html</text><text x="45" y="173">js/app.js · css/style.css</text>
+<text x="45" y="198" class="small">Catalog, cart, preview, submit</text>
+
+<!-- server -->
+<rect x="280" y="100" width="230" height="120" class="box server"/>
+<text x="300" y="128" class="head">server.js · Express</text>
+<text x="300" y="153">Static UI + JSON body parser</text>
+<text x="300" y="176">Mounts all routers at /api</text>
+<text x="300" y="200" class="small">GET /orders/:id/invoice</text>
+
+<!-- routers -->
+<rect x="560" y="90" width="245" height="155" class="box router"/>
+<text x="578" y="117" class="head">routes/ · mounted at /api</text>
+<text x="578" y="143">orders.js · POST /orders (1)</text>
+<text x="578" y="166">products.js · catalog/coupons</text>
+<text x="578" y="189">customers.js · Khata settlement</text>
+<text x="578" y="212">reports.js · preview/reports</text>
+
+<!-- config -->
+<rect x="890" y="90" width="270" height="155" class="box" fill="#f5f3ff" stroke="#7c6db0"/>
+<text x="910" y="119" class="head">config.js</text>
+<text x="910" y="145">Port + shop identity</text>
+<text x="910" y="168">HSN GST slabs + fallback</text>
+<text x="910" y="191">Coupons + inventory options</text>
+<text x="910" y="218" class="small">Admin key currently hard-coded</text>
+
+<!-- libs row -->
+<text x="28" y="288" class="head">lib/ modules</text>
+<rect x="28" y="310" width="180" height="94" class="box lib"/>
+<text x="45" y="337" class="head">pricing.js</text><text x="45" y="362">subtotal · computeTotals</text><text x="45" y="385" class="small">coupon allocation, GST totals</text>
+<rect x="228" y="310" width="170" height="94" class="box lib"/>
+<text x="245" y="337" class="head">tax.js</text><text x="245" y="362">getRateForItem</text><text x="245" y="385" class="small">slabs · CGST/SGST split</text>
+<rect x="418" y="310" width="170" height="94" class="box lib"/>
+<text x="435" y="337" class="head">coupons.js</text><text x="435" y="362">validate · calculateDiscount</text><text x="435" y="385" class="small">rules in config.js</text>
+<rect x="608" y="310" width="170" height="94" class="box lib"/>
+<text x="625" y="337" class="head">inventory.js</text><text x="625" y="362">find · check · reserve</text><text x="625" y="385" class="small">sellable stock management</text>
+<rect x="798" y="310" width="170" height="94" class="box lib"/>
+<text x="815" y="337" class="head">orders.js</text><text x="815" y="362">add · get · cancel · list</text><text x="815" y="385" class="small">order record operations</text>
+<rect x="988" y="310" width="172" height="94" class="box lib"/>
+<text x="1005" y="337" class="head">ledger.js</text><text x="1005" y="362">findCustomer · charge</text><text x="1005" y="385" class="small">Khata balances/settlement</text>
+
+<rect x="100" y="445" width="170" height="82" class="box lib"/>
+<text x="117" y="472" class="head">store.js</text><text x="117" y="496">read · write · appendAudit</text>
+<rect x="330" y="445" width="170" height="82" class="box lib"/>
+<text x="347" y="472" class="head">dates.js</text><text x="347" y="496">today · date normalization</text>
+<rect x="560" y="445" width="190" height="82" class="box lib"/>
+<text x="577" y="472" class="head">reports.js</text><text x="577" y="496">dashboard · GST reconciliation</text>
+<rect x="810" y="445" width="220" height="82" class="box ticket"/>
+<text x="827" y="472" class="head">invoice.js · ticket focus</text><text x="827" y="496">computeInvoiceFigures · render</text>
+<rect x="1080" y="445" width="100" height="82" class="box data"/>
+<text x="1096" y="472" class="head">data/</text><text x="1096" y="496">db.json</text>
+
+<!-- flow and bindings -->
+<path d="M233 158 H280" class="flow"/><text x="240" y="147" class="flowLabel">HTTP</text>
+<path d="M510 158 H560" class="flow"/>
+<path d="M681 245 V280 H118 V310" class="flow"/>
+<text x="562" y="272" class="flowLabel">order handler calls helpers</text>
+<path d="M908 245 V286 H503 V310" class="flow"/>
+<path d="M118 404 V434 H185 V445" class="flow"/>
+<path d="M693 404 V434 H655 V445" class="flow"/>
+<path d="M883 220 V434 H920 V445" class="flowTicket"/>
+<text x="927" y="286" class="flowLabel" fill="#c02668">invoice route</text>
+<path d="M270 486 H1080" class="flow"/><text x="526" y="478" class="flowLabel">store.read() / store.write()</text>
+<path d="M920 445 V429 H681 V404" class="flowTicket"/>
+<text x="760" y="426" class="small" fill="#c02668">reconciliation calls invoice</text>
+
+<!-- numbered order flow -->
+<rect x="28" y="570" width="1132" height="195" rx="12" fill="#fff" stroke="#cbd5e1"/>
+<text x="48" y="599" class="head">Order placement · POST /api/orders</text>
+<g><circle cx="65" cy="638" r="14" class="number"/><text x="65" y="638" class="ntext">1</text><text x="88" y="634" class="head">UI submits cart</text><text x="88" y="656" class="small">app.js → /api/orders</text></g>
+<g><circle cx="310" cy="638" r="14" class="number"/><text x="310" y="638" class="ntext">2</text><text x="333" y="634" class="head">Resolve + validate</text><text x="333" y="656" class="small">products, qty, stock, coupon</text></g>
+<g><circle cx="565" cy="638" r="14" class="number"/><text x="565" y="638" class="ntext">3</text><text x="588" y="634" class="head">Compute totals</text><text x="588" y="656" class="small">pricing.js → coupons.js + tax.js</text></g>
+<g><circle cx="830" cy="638" r="14" class="number"/><text x="830" y="638" class="ntext">4</text><text x="853" y="634" class="head">Commit order</text><text x="853" y="656" class="small">Khata charge · reserve stock · orders.add</text></g>
+<g><circle cx="65" cy="713" r="14" class="number"/><text x="65" y="713" class="ntext">5</text><text x="88" y="709" class="head">Save JSON</text><text x="88" y="731" class="small">audit log + store.write(db) → data/db.json</text></g>
+<g><circle cx="440" cy="713" r="14" class="number"/><text x="440" y="713" class="ntext">6</text><text x="463" y="709" class="head">Printable invoice</text><text x="463" y="731" class="small">GET /orders/:id/invoice → invoice.render(order)</text></g>
+<rect x="895" y="690" width="17" height="17" class="ticket"/><text x="920" y="704" class="small">Ticket-highlighted module</text>
+<text x="895" y="733" class="small">pink = lib/invoice.js</text>
+</svg>
